@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zhenkai Gao Portfolio</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') {
+    t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
 <style>
 /* Layout: single narrow column, project cards each led by an image placeholder */
 :root {
@@ -133,6 +143,23 @@ p { margin: 0; }
 .skills dt { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); padding-top: 3px; }
 .skills dd { margin: 0; }
 dl { margin: 0; }
+
+.theme-toggle {
+  position: fixed; top: 16px; right: 16px; z-index: 10;
+  width: 40px; height: 40px; padding: 0;
+  display: inline-grid; place-items: center;
+  color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 3px;
+  cursor: pointer; box-shadow: var(--shadow);
+  transition: transform .12s ease, border-color .15s ease, color .15s ease, background-color .15s ease;
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.theme-toggle:active { transform: scale(.92); background: var(--ph); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { width: 20px; height: 20px; display: block; }
+.theme-toggle .moon { display: none; }
+:root[data-theme="light"] .theme-toggle .sun { display: none; }
+:root[data-theme="light"] .theme-toggle .moon { display: block; }
+@media (prefers-reduced-motion: reduce) { .theme-toggle { transition: none; } .theme-toggle:active { transform: none; } }
 footer { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
 @media (max-width: 560px) {
   .row, .skills div { grid-template-columns: 1fr; }
@@ -142,6 +169,10 @@ footer { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); 
 
 </head>
 <body>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Toggle light / dark mode">
+  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+  <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+</button>
 <main>
   <header>
     <p class="mono">Medford, MA</p>
@@ -267,5 +298,21 @@ footer { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); 
     </div>
   </section>
 </main>
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  function sync() {
+    btn.setAttribute('aria-label', root.getAttribute('data-theme') === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  sync();
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    sync();
+  });
+})();
+</script>
 </body>
 </html>
