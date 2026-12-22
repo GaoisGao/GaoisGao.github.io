@@ -14,17 +14,22 @@
   --line: #d5dbde;
   --accent: #1f5fff;
   --ph: #e6eaec;
+  --card: #ffffff;
+  --shadow: 0 1px 2px rgba(20,24,27,.06), 0 2px 8px rgba(20,24,27,.05);
+  --shadow-hover: 0 4px 10px rgba(20,24,27,.08), 0 14px 32px rgba(20,24,27,.12);
   --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0f1315; --fg: #e8ecee; --muted: #93a0a7; --line: #283035; --accent: #6b95ff; --ph: #181e21;
+    --card: #151b1e; --shadow: 0 1px 2px rgba(0,0,0,.4); --shadow-hover: 0 8px 28px rgba(0,0,0,.6);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0f1315; --fg: #e8ecee; --muted: #93a0a7; --line: #283035; --accent: #6b95ff; --ph: #181e21;
+  --card: #151b1e; --shadow: 0 1px 2px rgba(0,0,0,.4); --shadow-hover: 0 8px 28px rgba(0,0,0,.6);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -49,8 +54,16 @@ p { margin: 0; }
 .lead { font-size: 1.2rem; max-width: 34em; margin-top: 20px; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 24px; font-family: var(--font-mono); font-size: 0.85rem; }
 
-.projects { display: grid; gap: 56px; }
-.project { display: grid; gap: 16px; min-width: 0; }
+.projects { display: grid; gap: 32px; }
+.project {
+  display: grid; gap: 16px; min-width: 0;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 24px; box-shadow: var(--shadow);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.project:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .project { transition: none; } .project:hover { transform: none; } }
+@media (max-width: 560px) { .project { padding: 16px; } }
 .shot { width: 100%; max-width: 100%; height: auto; display: block; border: 1px solid var(--line); background: var(--ph); }
 .gifs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .gifs figure { margin: 0; min-width: 0; }
@@ -170,7 +183,7 @@ footer { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); 
       <article class="project">
         <figure class="wide"><img src="images/kinova/mjlab.gif" alt="Three MJLab Viser windows showing Kinova Gen3 Lite arms reaching toward a target among kitchen objects" loading="lazy" width="800" height="476"><figcaption>Parallel MJLab training environments for the reaching task</figcaption></figure>
         <div class="meta"><h3>Kinova Gen3 Lite Reaching Policy</h3><span class="mono">Aug 2026 – Present · Tufts AABL Lab</span></div>
-        <p>A goal-conditioned PPO policy that reaches several pre-grasp poses for a tea-serving task from randomized start positions. Trained in GPU-accelerated MuJoCo/MJLab and deployed on the real arm through ROS 2, with a 98% reaching success rate. Part of a shared-autonomy study submitted to ACM/IEEE HRI.</p>
+        <p>A goal-conditioned PPO policy that reaches several pre-grasp poses for a tea-serving task from randomized start positions. Trained in GPU-accelerated MuJoCo/MJLab and deployed on the real arm through ROS 2, with a 98% reaching success rate in simulation and about 80% on the real arm. Part of a shared-autonomy study submitted to ACM/IEEE HRI.</p>
         <p class="mono tags">Python · ROS 2 · MuJoCo · MJLab · CUDA · PPO</p>
       </article>
 
@@ -205,7 +218,7 @@ footer { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); 
         <span class="mono">Jun 2022 – Jun 2023</span>
         <div><b>CHPS Lab, UC Davis</b><br>Undergraduate Researcher
           <ul><li>Designed the housing for a handheld thermal camera, IMU and LiDAR 3D mapping rig.</li>
-          <li>Co-authored a paper on handheld sensor fusion for 3D mapping, published in <i>Sensors</i> (2024).</li></ul>
+          <li>Co-authored a paper on handheld sensor fusion for 3D mapping, published in <i>Sensors</i> (2024), under my former name, Qikai Gao.</li></ul>
         </div>
       </div>
     </div>
